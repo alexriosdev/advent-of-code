@@ -14,6 +14,17 @@ func main() {
 }
 
 func part1(lines []string) int {
+	ids := sortIdsByFrequency(lines)
+	return ids[0] * ids[1] * ids[2]
+}
+
+func part2(lines []string) int {
+	ids := sortIdsByFrequency(lines)
+	n := len(ids)
+	return ids[n-1] * ids[n-2] * ids[n-3]
+}
+
+func sortIdsByFrequency(lines []string) []int {
 	freq := map[int]int{}
 	for _, line := range lines {
 		id := utils.StrToInt(line)
@@ -26,9 +37,5 @@ func part1(lines []string) int {
 	sort.Slice(ids, func(i, j int) bool {
 		return freq[ids[i]] > freq[ids[j]]
 	})
-	return ids[0] * ids[1] * ids[2]
-}
-
-func part2(lines []string) int {
-	return len(lines)
+	return ids
 }

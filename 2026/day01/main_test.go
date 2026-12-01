@@ -30,8 +30,8 @@ func TestPart2(t *testing.T) {
 		input    []string
 		expected int
 	}{
-		{lines1, 0},
-		{lines2, 0},
+		{lines1, 193050},
+		{lines2, 11290448},
 	}
 	for _, test := range tests {
 		result := part2(test.input)
