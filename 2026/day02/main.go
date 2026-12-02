@@ -13,8 +13,28 @@ func main() {
 }
 
 func part1(line string) int {
-	waypoints := []rune("roygbv")
 	program := []rune(line)
+	return findDistSum(program)
+}
+
+func part2(line string) int {
+	program := []rune(line)
+	freq := map[rune]int{}
+	for _, c := range program {
+		freq[c]++
+	}
+	program = []rune{}
+	for _, c := range "rvbgyo" {
+		for freq[c] > 0 {
+			program = append(program, c)
+			freq[c]--
+		}
+	}
+	return findDistSum(program)
+}
+
+func findDistSum(program []rune) int {
+	waypoints := []rune("roygbv")
 	i, j := 0, 0
 	dist, sum := 0, 0
 	for {
@@ -31,8 +51,4 @@ func part1(line string) int {
 		}
 	}
 	return sum
-}
-
-func part2(line string) int {
-	return len(line)
 }
