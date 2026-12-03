@@ -26,19 +26,41 @@ func part1(lines []string) int {
 }
 
 func part2(lines []string) int {
-	return len(lines)
+	grid := linesToGrid(lines)
+	sum := 0
+	for i, row := range grid {
+		for j := range row {
+			sum += countSquaresWithRotation(grid, i, j)
+		}
+	}
+	return sum
 }
 
 func countSquares(grid [][]rune, i, j int) int {
 	rows, cols := len(grid), len(grid[0])
-	count, k := 0, 1
-	for i+k < rows && j+k < cols {
+	count := 0
+	for k := 1; i+k < rows && j+k < cols; k++ {
 		if grid[i+k][j] == '#' &&
 			grid[i][j+k] == '#' &&
 			grid[i+k][j+k] == '#' {
 			count++
 		}
-		k++
+	}
+	return count
+}
+
+func countSquaresWithRotation(grid [][]rune, i, j int) int {
+	rows, cols := len(grid), len(grid[0])
+	count := 0
+	for k := 1; i+k < rows && j+k < cols; k++ {
+		for l := 0; l < k; l++ {
+			if grid[i][j+l] == '#' &&
+				grid[i+l][j+k] == '#' &&
+				grid[i+k][j+k-l] == '#' &&
+				grid[i+k-l][j] == '#' {
+				count++
+			}
+		}
 	}
 	return count
 }

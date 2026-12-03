@@ -30,14 +30,20 @@ func TestPart1(t *testing.T) {
 }
 
 func TestPart2(t *testing.T) {
-	lines1, _ := utils.ReadLines("input_test.txt")
-	lines2, _ := utils.ReadLines("input.txt")
+	lines1, _ := utils.ReadLines("input_test5.txt")
+	lines2, _ := utils.ReadLines("input_test6.txt")
+	lines3, _ := utils.ReadLines("input_test7.txt")
+	lines4, _ := utils.ReadLines("input_test8.txt")
+	lines5, _ := utils.ReadLines("input.txt")
 	tests := []struct {
 		input    []string
 		expected int
 	}{
-		{lines1, 0},
-		{lines2, 0},
+		{lines1, 1},
+		{lines2, 6},
+		{lines3, 5},
+		{lines4, 196},
+		{lines5, 1773},
 	}
 	for _, test := range tests {
 		result := part2(test.input)
