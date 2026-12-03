@@ -37,17 +37,14 @@ func findDistSum(program []rune) int {
 	waypoints := []rune("roygbv")
 	i, j := 0, 0
 	dist, sum := 0, 0
-	for {
+	for j < len(program) {
 		i++
 		dist++
 		idx := i % len(waypoints)
-		if j <= len(program)-1 && waypoints[idx] == program[j] {
+		if waypoints[idx] == program[j] {
 			j++
 			sum += dist
 			dist = 0
-		}
-		if j > len(program)-1 {
-			break
 		}
 	}
 	return sum
