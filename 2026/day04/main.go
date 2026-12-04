@@ -3,6 +3,7 @@ package main
 import (
 	"advent-of-code/utils"
 	"fmt"
+	"strings"
 )
 
 func main() {
@@ -21,7 +22,7 @@ func part1(lines []string) int {
 }
 
 func part2(lines []string) int {
-	return len(lines)
+	return countSubstrings(strings.Join(lines, ""))
 }
 
 func countSubstrings(s string) int {
